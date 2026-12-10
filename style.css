@@ -396,5 +396,6 @@ hr { border: 0; border-top: 1px solid #ddd; margin: 40px 0; }
 .lightbox img { transition: transform 0.2s ease; }
 @media (hover: hover) {
   .lb-zoom { cursor: zoom-in; }
+  .lb-zoom.is-zoomed { cursor: zoom-out; }
   .lightbox img.zoomed { transform: scale(2.5); }
 }

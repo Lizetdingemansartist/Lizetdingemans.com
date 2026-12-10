@@ -85,13 +85,29 @@
 
   // Hover to zoom into the brushwork (mouse only, like the old Weebly site)
   var zoomBox = box.querySelector('.lb-zoom');
+  // Zooms automatically on hover; a click toggles it off and on again.
+  // Leaving the painting resets it, so the next hover zooms again.
   if (window.matchMedia('(hover: hover)').matches) {
-    zoomBox.addEventListener('mousemove', function (e) {
+    var zoomOff = false;
+    function aim(e) {
       var r = img.getBoundingClientRect();
       img.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%';
-      img.classList.add('zoomed');
+    }
+    function setZoom(on) {
+      img.classList.toggle('zoomed', on);
+      zoomBox.classList.toggle('is-zoomed', on);
+    }
+    zoomBox.addEventListener('mousemove', function (e) {
+      if (zoomOff) return;
+      aim(e);
+      setZoom(true);
     });
-    zoomBox.addEventListener('mouseleave', function () { img.classList.remove('zoomed'); });
+    zoomBox.addEventListener('click', function (e) {
+      zoomOff = !zoomOff;
+      if (!zoomOff) aim(e);
+      setZoom(!zoomOff);
+    });
+    zoomBox.addEventListener('mouseleave', function () { zoomOff = false; setZoom(false); });
   }
 
   // Swipe on phones
