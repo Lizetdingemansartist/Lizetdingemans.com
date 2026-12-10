@@ -141,7 +141,6 @@ img { display: block; max-width: 100%; }
   background-color: #8a7f74;           /* placeholder until the image is in */
   background-size: cover;
   background-position: 50% 50%;
-  background-attachment: fixed;
   display: flex;
   align-items: flex-end;
 }
