@@ -145,7 +145,10 @@ img { display: block; max-width: 100%; }
   align-items: flex-end;
 }
 
+.page-banner .container { width: 100%; }
+
 .page-banner h1 {
+  text-shadow: 0 1px 8px rgba(0,0,0,.5);
   margin: 0 0 30px;
   font-size: 32px;
   font-weight: 300;
