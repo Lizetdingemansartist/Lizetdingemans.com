@@ -335,3 +335,59 @@ hr { border: 0; border-top: 1px solid #ddd; margin: 40px 0; }
 /* ---------- Footer ---------- */
 
 .site-footer { height: 100px; }
+
+/* ---------- Lightbox (Selected work) ---------- */
+
+.work .frame { cursor: zoom-in; }
+.work .frame:focus-visible { outline: 2px solid #2a2a2a; outline-offset: 3px; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(20, 20, 20, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 70px;
+}
+.lightbox[hidden] { display: none; }
+
+.lightbox figure { margin: 0; text-align: center; }
+.lightbox img {
+  max-width: 100%;
+  max-height: calc(100vh - 120px);
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+.lightbox figcaption {
+  margin-top: 14px;
+  color: #ddd;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.lightbox button {
+  position: absolute;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 44px;
+  line-height: 1;
+  width: 54px;
+  height: 54px;
+  cursor: pointer;
+  opacity: 0.8;
+}
+.lightbox button:hover, .lightbox button:focus-visible { opacity: 1; }
+.lb-close { top: 10px; right: 14px; }
+.lb-prev { left: 8px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 8px; top: 50%; transform: translateY(-50%); }
+
+@media (max-width: 600px) {
+  .lightbox { padding: 50px 10px 20px; }
+  .lb-prev, .lb-next { top: auto; bottom: 10px; transform: none; }
+}
