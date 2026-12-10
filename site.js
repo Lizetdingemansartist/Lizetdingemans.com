@@ -30,7 +30,7 @@
   box.innerHTML =
     '<button class="lb-close" aria-label="Close">&times;</button>' +
     '<button class="lb-prev" aria-label="Previous painting">&#8249;</button>' +
-    '<figure><img alt=""><figcaption></figcaption></figure>' +
+    '<figure><div class="lb-zoom"><img alt=""></div><figcaption></figcaption></figure>' +
     '<button class="lb-next" aria-label="Next painting">&#8250;</button>';
   document.body.appendChild(box);
 
@@ -40,6 +40,7 @@
 
   function show(i) {
     current = (i + works.length) % works.length;
+    img.classList.remove('zoomed');
     var w = works[current];
     var src = w.querySelector('img');
     img.src = src.getAttribute('src');
@@ -81,6 +82,17 @@
     if (e.key === 'ArrowLeft') show(current - 1);
     if (e.key === 'ArrowRight') show(current + 1);
   });
+
+  // Hover to zoom into the brushwork (mouse only, like the old Weebly site)
+  var zoomBox = box.querySelector('.lb-zoom');
+  if (window.matchMedia('(hover: hover)').matches) {
+    zoomBox.addEventListener('mousemove', function (e) {
+      var r = img.getBoundingClientRect();
+      img.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%';
+      img.classList.add('zoomed');
+    });
+    zoomBox.addEventListener('mouseleave', function () { img.classList.remove('zoomed'); });
+  }
 
   // Swipe on phones
   var x0 = null;

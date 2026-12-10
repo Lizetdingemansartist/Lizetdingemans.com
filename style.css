@@ -391,3 +391,10 @@ hr { border: 0; border-top: 1px solid #ddd; margin: 40px 0; }
   .lightbox { padding: 50px 10px 20px; }
   .lb-prev, .lb-next { top: auto; bottom: 10px; transform: none; }
 }
+
+.lb-zoom { overflow: hidden; display: inline-block; line-height: 0; }
+.lightbox img { transition: transform 0.2s ease; }
+@media (hover: hover) {
+  .lb-zoom { cursor: zoom-in; }
+  .lightbox img.zoomed { transform: scale(2.5); }
+}
