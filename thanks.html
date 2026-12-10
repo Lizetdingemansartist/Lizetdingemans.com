@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank you - LIZET DINGEMANS</title>
+  <meta name="description" content="Thank you for your message.">
+  <meta name="robots" content="noai, noimageai">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="inner">
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="index.html">Lizet Dingemans</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="site-nav" id="nav">
+        <ul>
+          <li><a href="selected-work.html">Selected work</a></li>
+          <li><a href="commissions.html">Commissions</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner" style="background-image:url('images/haribo.jpg'); background-position:50% 45%">
+    <div class="container"><h1>Thank you</h1></div>
+  </section>
+
+  <main>
+    <div class="container">
+      <h2 id="msg">Thank you for your message</h2>
+      <p id="detail">I'll get back to you as soon as I can.</p>
+      <p>Lizet</p>
+      <p style="margin-top:30px"><a class="button small" href="selected-work.html">Back to the paintings</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer"></footer>
+  <script src="site.js"></script>
+  <script>
+    if (new URLSearchParams(location.search).get('list')) {
+      document.getElementById('msg').textContent = 'Thank you for signing up';
+      document.getElementById('detail').textContent = "You'll hear from me when there are new paintings or exhibitions.";
+    }
+  </script>
+</body>
+</html>

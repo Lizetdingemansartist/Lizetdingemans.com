@@ -40,6 +40,7 @@
             <input type="hidden" name="access_key" value="6315f517-14d1-4022-bda0-dcecc07fb3d4">
             <input type="hidden" name="subject" id="subject" value="Message from lizetdingemans.com">
             <input type="hidden" name="from_name" value="lizetdingemans.com">
+            <input type="hidden" name="redirect" value="https://lizetdingemans.pages.dev/thanks.html">
             <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
 
             <p class="note" id="about-work" hidden></p>
@@ -62,6 +63,7 @@
             <input type="hidden" name="access_key" value="6315f517-14d1-4022-bda0-dcecc07fb3d4">
             <input type="hidden" name="subject" value="Newsletter sign-up">
             <input type="hidden" name="from_name" value="lizetdingemans.com">
+            <input type="hidden" name="redirect" value="https://lizetdingemans.pages.dev/thanks.html?list=1">
             <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
             <label class="sr">Email
               <input type="email" name="email" required placeholder="Your email" autocomplete="email">
@@ -85,6 +87,11 @@
   <footer class="site-footer"></footer>
   <script src="site.js"></script>
   <script>
+    // Return visitors to the thank-you page on whichever address they used.
+    document.querySelectorAll('input[name=redirect]').forEach(function (r) {
+      r.value = location.origin + '/thanks.html' + (r.value.indexOf('list=1') > -1 ? '?list=1' : '');
+    });
+
     // If someone clicked "Enquire" on a painting, mention it in the form.
     (function () {
       var work = new URLSearchParams(location.search).get('work');
