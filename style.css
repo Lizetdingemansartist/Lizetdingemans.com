@@ -137,7 +137,7 @@ img { display: block; max-width: 100%; }
 /* ---------- Inner-page banners (short image strip with page name) ---------- */
 
 .page-banner {
-  height: clamp(220px, 42vh, 460px);
+  height: clamp(160px, 22vh, 240px);
   background-color: #8a7f74;           /* placeholder until the image is in */
   background-size: cover;
   background-position: 50% 50%;
@@ -159,7 +159,7 @@ img { display: block; max-width: 100%; }
 
 @media (max-width: 800px) {
   .banner, .page-banner { background-attachment: scroll; } /* fixed backgrounds misbehave on phones */
-  .page-banner { height: 200px; }
+  .page-banner { height: 170px; }
 }
 
 /* ---------- Buttons ---------- */
