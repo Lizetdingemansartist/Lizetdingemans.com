@@ -1,0 +1,328 @@
+/* lizetdingemans.com — shared styles
+   Recreates the Weebly "Birdseye" theme: Montserrat site title, Roboto everywhere else,
+   uppercase light-grey text, image banners, sticky white header on scroll. */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@300;400;700&display=swap');
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: "Roboto", Arial, sans-serif;
+  font-weight: 300;
+  color: #a1a1a1;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+
+.container {
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  padding: 22px 0;
+  transition: background 0.25s, box-shadow 0.25s, padding 0.25s;
+}
+
+/* white bar once you scroll (set by the script at the bottom of each page) */
+.site-header.scrolled {
+  background: #fff;
+  padding: 10px 0;
+  box-shadow: 0 1px 0 #eee;
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.site-title {
+  font-family: "Montserrat", "Roboto", sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  color: #2a2a2a;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  text-decoration: none;
+}
+
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+}
+
+.site-nav a {
+  display: block;
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 400;
+  color: #2a2a2a;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.site-nav a:hover { opacity: 0.6; }
+.site-nav a[aria-current="page"] { border-color: currentColor; }
+
+/* Header text sits over a dark image on inner pages until you scroll */
+.inner .site-header:not(.scrolled) .site-title,
+.inner .site-header:not(.scrolled) .site-nav a,
+.inner .site-header:not(.scrolled) .menu-toggle { color: #fff; }
+
+.menu-toggle { display: none; }
+
+@media (max-width: 800px) {
+  .site-title { font-size: 18px; letter-spacing: 3px; }
+  .menu-toggle {
+    display: block;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #2a2a2a;
+    cursor: pointer;
+    padding: 10px 0;
+  }
+  .site-header .container { flex-wrap: wrap; }
+  .site-nav { display: none; width: 100%; }
+  .site-nav.open { display: block; }
+  .site-header.menu-open { background: #fff; }
+  .site-header.menu-open .site-title,
+  .site-header.menu-open .site-nav a,
+  .site-header.menu-open .menu-toggle { color: #2a2a2a !important; }
+  .site-nav ul { flex-direction: column; gap: 4px; padding: 14px 0; }
+}
+
+/* ---------- Home banner ---------- */
+
+.banner {
+  min-height: 100vh;
+  background-color: #e8e6e3;           /* shows until the image is in */
+  background-size: cover;
+  background-position: 50% 50%;
+  background-attachment: fixed;        /* the parallax effect */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home .banner { background-image: url("images/home-banner.jpg"); }
+
+/* ---------- Inner-page banners (short image strip with page name) ---------- */
+
+.page-banner {
+  height: 230px;
+  background-color: #8a7f74;           /* placeholder until the image is in */
+  background-size: cover;
+  background-position: 50% 50%;
+  background-attachment: fixed;
+  display: flex;
+  align-items: flex-end;
+}
+
+.page-banner h1 {
+  margin: 0 0 30px;
+  font-size: 32px;
+  font-weight: 300;
+  color: #e6e6e6;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 800px) {
+  .banner, .page-banner { background-attachment: scroll; } /* fixed backgrounds misbehave on phones */
+  .page-banner { height: 180px; }
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-block;
+  padding: 16px 38px;
+  border: 2px solid #2a2a2a;
+  background: none;
+  color: #2a2a2a;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.button:hover { background: #2a2a2a; color: #fff; }
+.button.small { padding: 9px 20px; font-size: 12px; border-width: 1px; }
+
+/* ---------- Home tiles ---------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 25px 0;
+}
+
+@media (max-width: 800px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+
+.tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e8e6e3;
+}
+
+.tile img { width: 100%; height: 100%; object-fit: cover; }
+
+.tile span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 16px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.tile:hover span, .tile:focus span { opacity: 1; }
+@media (hover: none) { .tile span { opacity: 1; background: rgba(0, 0, 0, 0.3); } }
+
+/* ---------- Inner page text ---------- */
+
+main { padding: 40px 0 60px; }
+.home main { padding: 0; }
+
+h2 {
+  margin: 0 0 24px;
+  font-weight: 300;
+  font-size: 28px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #a1a1a1;
+}
+
+p, li {
+  font-size: 12px;
+  line-height: 1.7;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+p { margin: 0 0 12px; }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 60px;
+}
+
+@media (max-width: 800px) { .two-col { grid-template-columns: 1fr; } }
+
+hr { border: 0; border-top: 1px solid #ddd; margin: 40px 0; }
+
+/* plain lists for exhibitions etc. */
+.plain-list { list-style: none; margin: 0 0 40px; padding: 0; }
+.plain-list li { margin-bottom: 6px; }
+
+/* ---------- Selected work grid ---------- */
+
+.works {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+@media (max-width: 1000px) { .works { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px)  { .works { grid-template-columns: 1fr; } }
+
+.work .frame {
+  aspect-ratio: 4 / 5;
+  background: #e8e6e3;
+  overflow: hidden;
+}
+
+.work img { width: 100%; height: 100%; object-fit: cover; }
+
+.work h3 {
+  margin: 16px 0 6px;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #2a2a2a;
+}
+
+.work p { margin: 0 0 4px; }
+.work .sold { color: #b5524a; }
+.work .button { margin-top: 10px; }
+
+/* ---------- Contact ---------- */
+
+.contact-block p { margin-bottom: 8px; }
+.contact-block a { color: #2a2a2a; }
+
+.social {
+  display: flex;
+  gap: 18px;
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+}
+
+.social a { color: #2a2a2a; text-decoration: none; }
+.social a:hover { opacity: 0.6; }
+
+.side-image { max-width: 340px; background: #e8e6e3; }
+
+.form { display: grid; gap: 14px; max-width: 460px; margin-bottom: 20px; }
+.form label {
+  display: grid; gap: 6px;
+  font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+}
+.form label span { color: #b5524a; }
+.form input, .form textarea {
+  font: 16px/1.4 "Roboto", sans-serif;
+  color: #2a2a2a;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 0;
+  background: #fff;
+}
+.form input:focus, .form textarea:focus { outline: 2px solid #2a2a2a; outline-offset: 1px; }
+.form .button { justify-self: start; }
+.form.inline { grid-template-columns: 1fr auto; align-items: end; }
+.form .note { color: #2a2a2a; }
+.hp { display: none; }
+.sr { font-size: 0 !important; }
+.spaced { margin-top: 50px; }
+
+/* ---------- Footer ---------- */
+
+.site-footer { height: 100px; }
