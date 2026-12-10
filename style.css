@@ -84,7 +84,14 @@ img { display: block; max-width: 100%; }
 /* Header text sits over a dark image on inner pages until you scroll */
 .inner .site-header:not(.scrolled) .site-title,
 .inner .site-header:not(.scrolled) .site-nav a,
-.inner .site-header:not(.scrolled) .menu-toggle { color: #fff; }
+.inner .site-header:not(.scrolled) .menu-toggle,
+.home .site-header:not(.scrolled) .site-title,
+.home .site-header:not(.scrolled) .site-nav a,
+.home .site-header:not(.scrolled) .menu-toggle { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+
+/* Button on the dark home banner */
+.home .banner .button { color: #fff; border-color: #fff; background: rgba(0,0,0,.2); }
+.home .banner .button:hover { background: #fff; color: #2a2a2a; }
 
 .menu-toggle { display: none; }
 
