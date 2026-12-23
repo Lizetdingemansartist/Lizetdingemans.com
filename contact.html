@@ -68,7 +68,8 @@
             </label>
             <button class="button" type="submit">Sign up</button>
           </form>
-          <p class="note" id="newsletter-error" role="alert" hidden>Sorry, that didn't go through. Please check your email address, or <a href="https://preview.mailerlite.io/forms/2457466/190881370625542010/share" target="_blank" rel="noopener">sign up here instead</a>.</p>
+          <p class="note" id="newsletter-badmail" role="alert" hidden>That email address doesn't look right. Please check it and try again.</p>
+          <p class="note" id="newsletter-error" role="alert" hidden>Sorry, the sign-up didn't go through. You can <a href="https://preview.mailerlite.io/forms/2457466/190881370625542010/share" target="_blank" rel="noopener">sign up here instead</a>.</p>
 
           <ul class="social">
             <li><a href="https://www.facebook.com/lizetdingemansartist" target="_blank" rel="noopener">Facebook</a></li>
@@ -104,12 +105,14 @@
       e.preventDefault();
       var form = this, btn = form.querySelector('button'), err = document.getElementById('newsletter-error');
       err.hidden = true;
+      document.getElementById('newsletter-badmail').hidden = true;
       btn.disabled = true;
       fetch(form.action, { method: 'POST', body: new FormData(form) })
         .then(function (r) { return r.json(); })
         .then(function (d) {
-          if (!d.success) throw new Error('not accepted');
-          location.href = 'thanks.html?list=1';
+          if (d.success) { location.href = 'thanks.html?list=1'; return; }
+          document.getElementById('newsletter-badmail').hidden = false;
+          btn.disabled = false;
         })
         .catch(function () { err.hidden = false; btn.disabled = false; });
     });
