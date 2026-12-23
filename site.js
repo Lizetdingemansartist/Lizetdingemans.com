@@ -43,7 +43,7 @@
     img.classList.remove('zoomed');
     var w = works[current];
     var src = w.querySelector('img');
-    img.src = src.getAttribute('src');
+    img.src = src.getAttribute('data-full') || src.getAttribute('src');
     img.alt = src.alt;
     cap.textContent = Array.prototype.slice.call(w.querySelectorAll('h3, p'))
       .map(function (el) { return el.textContent.trim(); })
