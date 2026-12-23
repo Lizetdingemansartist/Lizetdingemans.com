@@ -59,17 +59,16 @@
 
           <h2 id="newsletter" class="spaced">Newsletter</h2>
           <p>Hear about new paintings and exhibitions, a few times a year.</p>
-          <form class="form inline" action="https://api.web3forms.com/submit" method="POST">
-            <input type="hidden" name="access_key" value="6315f517-14d1-4022-bda0-dcecc07fb3d4">
-            <input type="hidden" name="subject" value="Newsletter sign-up">
-            <input type="hidden" name="from_name" value="lizetdingemans.com">
-            <input type="hidden" name="redirect" value="https://lizetdingemans.pages.dev/thanks.html?list=1">
-            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+          <!-- Sign-ups go straight into MailerLite (group "Newsletter Signups"), which emails a confirmation link. -->
+          <form class="form inline" id="newsletter-form" action="https://assets.mailerlite.com/jsonp/2457466/forms/190881370625542010/subscribe" method="POST">
+            <input type="hidden" name="ml-submit" value="1">
+            <input type="hidden" name="anticsrf" value="true">
             <label class="sr">Email
-              <input type="email" name="email" required placeholder="Your email" autocomplete="email">
+              <input type="email" name="fields[email]" required placeholder="Your email" autocomplete="email">
             </label>
             <button class="button" type="submit">Sign up</button>
           </form>
+          <p class="note" id="newsletter-error" role="alert" hidden>Sorry, that didn't go through. Please check your email address, or <a href="https://preview.mailerlite.io/forms/2457466/190881370625542010/share" target="_blank" rel="noopener">sign up here instead</a>.</p>
 
           <ul class="social">
             <li><a href="https://www.facebook.com/lizetdingemansartist" target="_blank" rel="noopener">Facebook</a></li>
@@ -88,8 +87,21 @@
   <script src="site.js"></script>
   <script>
     // Return visitors to the thank-you page on whichever address they used.
-    document.querySelectorAll('input[name=redirect]').forEach(function (r) {
-      r.value = location.origin + '/thanks.html' + (r.value.indexOf('list=1') > -1 ? '?list=1' : '');
+    document.querySelector('input[name=redirect]').value = location.origin + '/thanks.html';
+
+    // Newsletter: send to MailerLite, then show the thank-you page.
+    document.getElementById('newsletter-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var form = this, btn = form.querySelector('button'), err = document.getElementById('newsletter-error');
+      err.hidden = true;
+      btn.disabled = true;
+      fetch(form.action, { method: 'POST', body: new FormData(form) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d.success) throw new Error('not accepted');
+          location.href = 'thanks.html?list=1';
+        })
+        .catch(function () { err.hidden = false; btn.disabled = false; });
     });
 
     // If someone clicked "Enquire" on a painting, mention it in the form.
